@@ -63,6 +63,10 @@ export const getEmployeeById = async (employeeId: any): Promise<IEmployee | null
   return employee;
 }
 
+export const getEmployeeByEmail= async(email: string):Promise<IEmployee | null>=>{
+const employee= await Employee.findOne({email: email.toLowerCase().trim()})
+return employee;
+}
 export const updateEmployee = async (employeeId: any, updateData: Partial<IEmployee>): Promise<IEmployee | null> => {
   const updatedEmployee = await Employee.findByIdAndUpdate(employeeId, updateData, { new: true });
 

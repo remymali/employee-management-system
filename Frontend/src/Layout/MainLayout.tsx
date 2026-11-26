@@ -1,13 +1,20 @@
-import { Layout, Menu } from "antd";
+import { Button, Layout, Menu, Popconfirm, Space, Typography } from "antd";
 
 const { Content, Header, Sider } = Layout;
 
-import { DashboardOutlined, UserOutlined, TeamOutlined, ApartmentOutlined, CalendarOutlined, SettingOutlined, SolutionOutlined } from "@ant-design/icons";
+import { DashboardOutlined, UserOutlined, TeamOutlined, ApartmentOutlined, CalendarOutlined, SettingOutlined, SolutionOutlined ,LogoutOutlined} from "@ant-design/icons";
 import { Outlet, useNavigate, useLocation } from 'react-router-dom';
+import { useAuth } from "../context/useAuth";
 
 const MainLayout = () => {
   const navigate = useNavigate();
   const location = useLocation();
+  const {user, logout}=useAuth()
+
+  const handleLogout=()=>{
+    logout();
+    navigate("/login", {replace:true})
+  }
   const menuItems = [
     {
       key: '/dashboard',
@@ -71,7 +78,9 @@ const MainLayout = () => {
       <Header
         style={{
           background: '#ffffff',
+          width:'100%',
           display: 'flex',
+          justifyContent:'space-between',
           alignItems: 'center',
           padding: '0 24px',
           borderBottom: '1px solid #f0f0f0',
@@ -80,6 +89,23 @@ const MainLayout = () => {
         <h2 className='header-title'>
           Employee Management System
         </h2>
+        <Space size="small">
+          <div style={{textAlign:'end', lineHeight:'1.4'}}>
+            <Typography.Text strong>
+              {user?.email}
+            </Typography.Text>
+            <br/>
+            <Typography.Text type="secondary">
+              {user?.role}
+            </Typography.Text>
+          </div>
+          <Popconfirm title="Logout" onConfirm={handleLogout} description="Are you sure you want to delete" okText='yes' cancelText='No'>
+          <Button danger icon={<LogoutOutlined/>}>
+            Logout
+          </Button>
+        </Popconfirm>
+        </Space>
+        
       </Header>
       <Content className='main-content'>
         <Outlet />

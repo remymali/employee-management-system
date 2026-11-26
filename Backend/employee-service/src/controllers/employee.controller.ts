@@ -1,6 +1,7 @@
 import { Request, Response } from "express";
-import { createEmployee,getEmployees,getEmployeeById, updateEmployee, deleteEmployeeDtl } from "../services/employee.service";
+import { createEmployee,getEmployees,getEmployeeById, updateEmployee, deleteEmployeeDtl, getEmployeeByEmail } from "../services/employee.service";
 import { handleEmployeeError } from "../utils/errorHandler";
+import { AuthenticatedRequest } from "../middleware/auth.middleware";
 
 export const createEmployeeController = async (
   req: Request,
@@ -83,6 +84,34 @@ export const getAllEmployeeById = async (
     });
   }
 };      
+
+export const getMyProfileController = async(
+  req:AuthenticatedRequest,res:Response):Promise<void>=>{
+    try{
+      const email= req.user?.email;
+    if(!email)
+    {
+       res.status(401).json({ success:false, message:"Authentication required"})
+       return;
+    }
+   const employee= await getEmployeeByEmail(email)
+   if(!employee)
+   {
+    res.status(404).json({ success: false, message:"Employee profile not found"})
+    return;
+   }
+   res.status(200).json({ success: true, data: employee, message:"Profile fetched successfully"})
+    }
+    catch(error)
+    {
+      console.log("Profile error",error);
+       const {statusCode,message} = handleEmployeeError(error);
+    res.status(statusCode).json({
+      success: false,
+      message: message,
+    });
+    }
+  }
 
 export const editEmployee = async (
   req: Request,

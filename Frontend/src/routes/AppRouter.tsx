@@ -9,13 +9,17 @@ import Attendance from '../pages/Attendance';
 import Leave from '../pages/Leave';
 import Profile from '../pages/Profile';
 import Settings from '../pages/Settings';
+import Login from '../pages/Login';
+import ProtectedRoute from './ProtectedRoute';
 
 const AppRouter: React.FC = () => {
   return (
     <BrowserRouter>
       <Routes>
+        <Route path='/login' element={<Login/>}/>
+        <Route element={<ProtectedRoute/>}>
 
-        <Route element={<MainLayout />}>
+          <Route element={<MainLayout />}>
 
           <Route path="/" element={<Navigate to="/dashboard" replace />} />
 
@@ -34,7 +38,9 @@ const AppRouter: React.FC = () => {
           <Route path="/settings" element={<Settings />} />
 
         </Route>
-
+        </Route>
+        {/** unknown routes */}
+        <Route  path='*' element={<Navigate to='/dashboard' replace/>}/>
       </Routes>
     </BrowserRouter>
   );

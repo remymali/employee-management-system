@@ -1,12 +1,12 @@
 import{Request, Response, NextFunction} from 'express';
 import jwt from "jsonwebtoken";
-
+import {userRole} from '../types/auth.types'
 
 export interface AuthenticatedRequest extends Request{
     user?:{
         userId: string,
         email: string,
-        role: string
+        role: userRole
     }
 }
 
